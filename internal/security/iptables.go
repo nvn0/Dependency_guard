@@ -99,3 +99,11 @@ func RemoveIptablesRules() {
 		fmt.Println("All iptables rules in DOCKER-USER chain removed")
 	}
 }
+
+/*
+// Permitir tráfego TCP de entrada para a porta 80 do container
+// sudo iptables -I DOCKER-USER -p tcp -d <ip do container> --dport 80 -j ACCEPT
+
+// Bloquear o restante tráfego iniciado pelo container
+// sudo iptables -I DOCKER-USER -s <ip do container> -j DROP
+*/

@@ -12,6 +12,7 @@ specified type (Node.js, Python, Go).
 import (
 	"Dependency_guard/internal/docker"
 	"Dependency_guard/internal/security"
+	"Dependency_guard/internal/bootstrap"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -20,7 +21,7 @@ import (
 )
 
 
-const SaveProjectsDir  = ".safe-env-projects"
+
 
 
 // Config file struct - Mutable runtime configuration
@@ -69,23 +70,6 @@ type Integrityfile struct {
 	Libraries   []string `json:"libraries"`
 }
 
-// cria uma pasta dentro da home do utilizador (se não existir)
-func ensureDirInHome(dirName string) (string, error) {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return "", err
-	}
-
-	path := filepath.Join(home, dirName)
-
-	// MkdirAll já trata do "se não existir"
-	err = os.MkdirAll(path, 0755)
-	if err != nil {
-		return "", err
-	}
-
-	return path, nil
-}
 
 // criar pasta do projeto dentro da pasta base
 func createProjectDir(project_path, projectName string) (string, error) {
@@ -241,7 +225,7 @@ func Init(environmentType, projectName string, useDefaultAppArmor, useRootUser b
 
 	fmt.Printf("\nInitialized %s environment for project '%s'\n", environmentType, projectName)
 
-	base_path, err := ensureDirInHome(SaveProjectsDir)
+	base_path, err := bootstrap.EnsureDirInHome(bootstrap.SaveProjectsDir)
 	if err != nil {
 		panic(err)
 	}

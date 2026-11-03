@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"Dependency_guard/internal/bootstrap"
 )
 
 const ProjectsFileName = "projects.txt"
@@ -23,7 +24,7 @@ func SaveProject(projectName string) error {
 		return fmt.Errorf("failed to get home directory: %v", err)
 	}
 
-	projectsFilePath := filepath.Join(homeDir, SaveProjectsDir, ProjectsFileName)
+	projectsFilePath := filepath.Join(homeDir, bootstrap.SaveProjectsDir, ProjectsFileName)
 
 	// Read existing projects
 	var projects []string
@@ -53,7 +54,7 @@ func ProjectExists(projectName string) (bool, error) {
 		return false, fmt.Errorf("failed to get home directory: %v", err)
 	}
 
-	projectsFilePath := filepath.Join(homeDir, SaveProjectsDir, ProjectsFileName)
+	projectsFilePath := filepath.Join(homeDir, bootstrap.SaveProjectsDir, ProjectsFileName)
 
 	data, err := os.ReadFile(projectsFilePath)
 	if err != nil {
@@ -84,7 +85,7 @@ func ListSavedProjects() error {
 		return fmt.Errorf("failed to get home directory: %v", err)
 	}
 
-	projectsFilePath := filepath.Join(homeDir, SaveProjectsDir, ProjectsFileName)
+	projectsFilePath := filepath.Join(homeDir, bootstrap.SaveProjectsDir, ProjectsFileName)
 
 	data, err := os.ReadFile(projectsFilePath)
 	if err != nil {

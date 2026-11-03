@@ -10,6 +10,7 @@ import (
 	"Dependency_guard/internal/env/install"
 	"Dependency_guard/internal/env/update"
 	"Dependency_guard/internal/security"
+	"Dependency_guard/internal/bootstrap"
 )
 
 func main() {
@@ -18,6 +19,7 @@ func main() {
 		fmt.Println("env-type: node, python, go")
 		return
 	}
+	_, _ = bootstrap.EnsureDirInHome(bootstrap.SaveProjectsDir)
 
 	switch os.Args[1] {
 	case "init":
