@@ -46,7 +46,7 @@ func AllowNetworkAccess() {
 // AllowNetworkAccessToEndpoint allows access to specific endpoint (IP:port)
 // Example: AllowNetworkAccessToEndpoint("93.184.216.34", "443")
 func AllowNetworkAccessToEndpoint(ip, port string) {
-	rule := fmt.Sprintf("iptables -I DOCKER-USER -i docker0 -d %s -p tcp --dport %s -j ACCEPT", ip, port)
+	var rule string = fmt.Sprintf("iptables -I DOCKER-USER -i docker0 -d %s -p tcp --dport %s -j ACCEPT", ip, port)
 
 	cmd := exec.Command("sh", "-c", rule)
 	err := cmd.Run()
